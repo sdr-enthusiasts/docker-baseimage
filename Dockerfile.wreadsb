@@ -22,6 +22,18 @@ RUN \
   && \
   cp readsb /usr/local/bin/ && \
   /usr/local/bin/readsb --version && \
+  if [[ "$(uname -m)" == "amd64" ]]; then \
+  make clean && \
+  make \
+  RTLSDR=yes \
+  AIRCRAFT_HASH_BITS=14 \
+  DISABLE_RTLSDR_ZEROCOPY_WORKAROUND=yes \
+  OPTIMIZE="-march=x86-64-v3" \
+  -j "$(nproc)" \
+  && \
+  mkdir /usr/local/bin/x86-64-v3/ && \
+  cp readsb /usr/local/bin/x86-64-v3/readsb; \
+  fi && \
   popd && \
   true
 
@@ -36,7 +48,7 @@ SHELL ["/bin/bash", "-x", "-o", "pipefail", "-c"]
 # hadolint ignore=DL3008,SC2086,DL4006,SC2039,DL3009
 RUN \
   --mount=type=bind,from=buildimage,source=/,target=/buildimage/ \
-  cp /buildimage/usr/local/bin/readsb /usr/local/bin/ && \
+  cp -av /buildimage/usr/local/bin/* /usr/local/bin/ && \
   pushd /usr/local/bin && \
   ln -s readsb viewadsb && \
   popd && \
