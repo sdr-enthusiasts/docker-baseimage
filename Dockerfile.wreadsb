@@ -22,7 +22,7 @@ RUN \
   && \
   cp readsb /usr/local/bin/ && \
   /usr/local/bin/readsb --version && \
-  if [[ "$(uname -m)" == "amd64" ]]; then \
+  if [[ "$(uname -m)" == "x86_64" ]]; then \
   make clean && \
   make \
   RTLSDR=yes \
