@@ -79,6 +79,7 @@ platform (41 of 41). browser-screenshot-service failed on linux/arm/v7.
 | docker-api2sbs             | moved  |                                                                                                                                                              |
 | docker-virtualradarserver  | moved  | Deploy (`deploy-main.yml`) moved to `sdre.yml`, still publishing `ghcr.io/sdr-enthusiasts/vrs`; `mono-complete` installs on forky for amd64, arm64 and armhf |
 | browser-screenshot-service | moved  | Forky's chromium has no armhf build, so `:next` is amd64 and arm64 only (sdr-enthusiasts/browser-screenshot-service#219)                                     |
+| docker-skystats            | merged | New repo; built on `forky-base` locally (amd64) and passes the s6 checks                                                                                     |
 
 ## Other trigger groups
 
