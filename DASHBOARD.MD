@@ -41,6 +41,7 @@
 | [radar1090][radar1090.repo]        | [![Build][radar1090.badge-build]][radar1090.build]       | —                                                     | [![Updates][radar1090.badge-updates]][radar1090.updates]       | ![Issues][radar1090.badge-issues]    | ![PRs][radar1090.badge-prs]    |
 | [sdr-map][sdrmap.repo]             | [![Build][sdrmap.badge-build]][sdrmap.build]             | [![Lint][sdrmap.badge-test]][sdrmap.test]             | [![Updates][sdrmap.badge-updates]][sdrmap.updates]             | ![Issues][sdrmap.badge-issues]       | ![PRs][sdrmap.badge-prs]       |
 | [sdrplay-beast-1090][sdrplay.repo] | [![Build][sdrplay.badge-build]][sdrplay.build]           | —                                                     | [![Updates][sdrplay.badge-updates]][sdrplay.updates]           | ![Issues][sdrplay.badge-issues]      | ![PRs][sdrplay.badge-prs]      |
+| [Skystats][skystats.repo]          | [![Build][skystats.badge-build]][skystats.build]         | [![Lint][skystats.badge-test]][skystats.test]         | —                                                              | ![Issues][skystats.badge-issues]     | ![PRs][skystats.badge-prs]     |
 | [tar1090][tar1090.repo]            | [![Build][tar1090.badge-build]][tar1090.build]           | [![Tests][tar1090.badge-test]][tar1090.test]          | [![Updates][tar1090.badge-updates]][tar1090.updates]           | ![Issues][tar1090.badge-issues]      | ![PRs][tar1090.badge-prs]      |
 | [Ultra Feeder][ultrafeeder.repo]   | [![Build][ultrafeeder.badge-build]][ultrafeeder.build]   | —                                                     | [![Updates][ultrafeeder.badge-updates]][ultrafeeder.updates]   | ![Issues][ultrafeeder.badge-issues]  | ![PRs][ultrafeeder.badge-prs]  |
 
@@ -324,6 +325,16 @@
 [sdrplay.badge-updates]: https://github.com/sdr-enthusiasts/docker-sdrplay-beast1090/actions/workflows/pre-commit-updates.yaml/badge.svg
 [sdrplay.badge-issues]: https://img.shields.io/github/issues/sdr-enthusiasts/docker-sdrplay-beast1090
 [sdrplay.badge-prs]: https://img.shields.io/github/issues-pr/sdr-enthusiasts/docker-sdrplay-beast1090
+
+<!-- skystats -->
+
+[skystats.repo]: https://github.com/sdr-enthusiasts/docker-skystats
+[skystats.build]: https://github.com/sdr-enthusiasts/docker-skystats/actions/workflows/deploy.yml
+[skystats.test]: https://github.com/sdr-enthusiasts/docker-skystats/actions/workflows/lint.yaml
+[skystats.badge-build]: https://github.com/sdr-enthusiasts/docker-skystats/actions/workflows/deploy.yml/badge.svg
+[skystats.badge-test]: https://github.com/sdr-enthusiasts/docker-skystats/actions/workflows/lint.yaml/badge.svg
+[skystats.badge-issues]: https://img.shields.io/github/issues/sdr-enthusiasts/docker-skystats
+[skystats.badge-prs]: https://img.shields.io/github/issues-pr/sdr-enthusiasts/docker-skystats
 
 <!-- tar1090 -->
 
