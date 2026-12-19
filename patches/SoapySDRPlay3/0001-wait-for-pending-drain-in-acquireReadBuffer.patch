@@ -1,0 +1,62 @@
+SoapySDRPlay3: wait for a pending drain in acquireReadBuffer()
+
+Upstream f8cbb81 ("RSPduo Dual Tuner mode", tagged soapy-sdrplay3-AI-0.7.0)
+made acquireReadBuffer() hand a reset or overflow to the rx callbacks
+(drainPending) and return SOAPY_SDR_TIMEOUT *immediately*, ignoring timeoutUs,
+until a callback has carried the drain out. activateStream() always sets reset,
+so the first reads of every stream are a burst of instant timeouts. Callers
+that stop after a few consecutive readStream() errors never get a sample:
+dumphfdl gives up after 5 and exits, looping the container
+("readStream failed: TIMEOUT" x5 in the same millisecond, then "error on
+soapysdr_input, terminating").
+
+Wait for the drain and for a slot to fill after it, for up to timeoutUs, the
+same as for any other buffer. The rx callback already notifies the condition
+variable when a slot completes, which can only happen after the drain.
+
+Verified on an RSP1A with dumphfdl 1.7.0 (docker-dumphfdl latest-build-218 with
+this module rebuilt): unpatched exits within 2 s of every start; patched streams
+continuously.
+
+Drop this patch once upstream (pothosware/SoapySDRPlay3) carries an equivalent
+fix: it will then no longer apply, and the preflight check fails the build until
+it is removed.
+
+diff --git a/Streaming.cpp b/Streaming.cpp
+index e6a65b9..c62b3c4 100644
+--- a/Streaming.cpp
++++ b/Streaming.cpp
+@@ -689,18 +689,21 @@ int SoapySDRPlay::acquireReadBuffer(SoapySDR::Stream *stream,
+         }
+     }
+ 
+-    // nothing may be handed out until that drop has happened, or it would be
+-    // samples from before whatever the reset was for
+-    if (sdrplay_stream->drainPending)
+-    {
+-        return SOAPY_SDR_TIMEOUT;
+-    }
+-
+-    // wait for a buffer to become available on every channel
+-    if (sdrplay_stream->readyCount() == 0)
+-    {
+-        sdrplay_stream->cond.wait_for(lock, std::chrono::microseconds(timeoutUs));
+-        if (sdrplay_stream->readyCount() == 0)
++    // Nothing may be handed out until a pending drop has happened, or it would
++    // be samples from before whatever the reset was for. The drop is carried
++    // out by the rx callbacks, so wait for it - and for a slot to be filled
++    // after it - for up to timeoutUs, the same as waiting for any other
++    // buffer. Returning SOAPY_SDR_TIMEOUT straight away instead turns every
++    // activateStream() (which sets reset) into a burst of instant timeouts,
++    // and callers that give up after a few consecutive readStream() errors
++    // (dumphfdl stops after 5) never get a single sample.
++    auto ready = [sdrplay_stream] {
++        return !sdrplay_stream->drainPending && sdrplay_stream->readyCount() > 0;
++    };
++    if (!ready())
++    {
++        sdrplay_stream->cond.wait_for(lock, std::chrono::microseconds(timeoutUs), ready);
++        if (!ready())
+         {
+            return SOAPY_SDR_TIMEOUT;
+         }
