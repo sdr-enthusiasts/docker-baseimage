@@ -80,6 +80,12 @@ build_image() {
     fi
 }
 
+# the same blocking checks CI runs before building anything
+if ! ./preflight/run.sh; then
+    echo -e "\033[0;31mPreflight checks failed. Not building. Exiting.\033[0m"
+    exit 1
+fi
+
 build_image 1 base
 build_image 2 mlatclient
 build_image 3 planefence_base

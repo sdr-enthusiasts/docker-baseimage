@@ -22,9 +22,25 @@ env:
   WORKFLOW_REASON: "triggered via deploy_ghcr.yml in sdr-enthusiasts/docker-baseimage"
 
 jobs:
+  # Blocking checks that run before anything is built. Every image is built
+  # FROM base, so a failure here stops the whole stack instead of part of it
+  # being built and pushed first. See preflight/run.sh.
+  preflight:
+    name: Preflight
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run preflight checks
+        run: preflight/run.sh
+
   # Basefile
   deploy_ghcr_base:
     name: Base
+    needs: [preflight]
     permissions:
       contents: read
       packages: write
