@@ -6,8 +6,24 @@ on:
   pull_request:
 
 jobs:
+  # Blocking checks that run before anything is built. Every image is built
+  # FROM base, so a failure here stops the whole stack instead of part of it
+  # being built and pushed first. See preflight/run.sh.
+  preflight:
+    name: Preflight
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run preflight checks
+        run: preflight/run.sh
+
   test_build_base:
     name: Test Build Base
+    needs: [preflight]
     uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@2c6ff7fabb49cc277aa6dbe4cca0fe3be63a21b0 # main
     with:
       push_enabled: false
@@ -107,6 +123,7 @@ jobs:
     name: Require test_build success
     runs-on: ubuntu-latest
     needs:
+      - preflight
       - test_build_base
       - test_build_mlat_client
       - test_build_planefence_base
