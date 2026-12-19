@@ -30,6 +30,11 @@
           inherit system;
           src = ./.;
 
+          # Patches applied to upstream sources (patches/checkout.sh). A diff's
+          # blank context lines are a single space, so the whitespace fixers
+          # would corrupt them, and their content is upstream's code anyway.
+          extraExcludes = [ "^patches/.*\\.patch$" ];
+
           # ── Feature toggles ─────────────────────────────
           check_docker = true;
 

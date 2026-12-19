@@ -7,7 +7,9 @@ ONBUILD ARG CURL_HOME=/etc/sdre-build
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # hadolint ignore=DL3008,SC2086,DL4006,SC2039
-RUN set -x && \
+RUN \
+  --mount=type=bind,source=./,target=/app/ \
+  set -x && \
   TEMP_PACKAGES=() && \
   KEPT_PACKAGES=() && \
   # packages needed to install
@@ -28,7 +30,8 @@ RUN set -x && \
   # install sdrplay
   curl --fail --retry 3 --location --output /tmp/install_sdrplay.sh https://raw.githubusercontent.com/sdr-enthusiasts/install-libsdrplay/main/install_sdrplay.sh && \
   chmod +x /tmp/install_sdrplay.sh && \
-  /tmp/install_sdrplay.sh && \
+  # --no-soapy: it would build SoapySDRPlay3 unpatched; that is built below
+  /tmp/install_sdrplay.sh --no-soapy && \
   # Deploy SoapyRTLTCP
   git clone https://github.com/pothosware/SoapyRTLTCP.git /src/SoapyRTLTCP && \
   pushd /src/SoapyRTLTCP && \
@@ -39,8 +42,9 @@ RUN set -x && \
   make install && \
   popd && popd && \
   ldconfig && \
-  # deploy SoapySDRPlay
-  git clone https://github.com/pothosware/SoapySDRPlay.git /src/SoapySDRPlay && \
+  # deploy SoapySDRPlay3, with this repo's patches applied (see
+  # patches/SoapySDRPlay3/; preflight/ checks they apply before the stack builds)
+  bash /app/patches/checkout.sh SoapySDRPlay3 /src/SoapySDRPlay && \
   pushd /src/SoapySDRPlay && \
   mkdir build && \
   pushd build && \
