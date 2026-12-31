@@ -46,7 +46,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@2c6ff7fabb49cc277aa6dbe4cca0fe3be63a21b0 # main
+    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@4716b5d7beecb7ecbef17f2c238dae9b51ca32ac # main
     with:
       push_enabled: true
       push_destinations: ghcr.io
@@ -67,7 +67,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@2c6ff7fabb49cc277aa6dbe4cca0fe3be63a21b0 # main
+    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@4716b5d7beecb7ecbef17f2c238dae9b51ca32ac # main
     with:
       push_enabled: true
       push_destinations: ghcr.io
@@ -87,7 +87,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@2c6ff7fabb49cc277aa6dbe4cca0fe3be63a21b0 # main
+    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@4716b5d7beecb7ecbef17f2c238dae9b51ca32ac # main
     with:
       push_enabled: true
       push_destinations: ghcr.io
@@ -109,7 +109,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@2c6ff7fabb49cc277aa6dbe4cca0fe3be63a21b0 # main
+    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@4716b5d7beecb7ecbef17f2c238dae9b51ca32ac # main
     with:
       push_enabled: true
       push_destinations: ghcr.io
@@ -131,7 +131,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@2c6ff7fabb49cc277aa6dbe4cca0fe3be63a21b0 # main
+    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@4716b5d7beecb7ecbef17f2c238dae9b51ca32ac # main
     with:
       push_enabled: true
       push_destinations: ghcr.io
@@ -153,7 +153,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@2c6ff7fabb49cc277aa6dbe4cca0fe3be63a21b0 # main
+    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@4716b5d7beecb7ecbef17f2c238dae9b51ca32ac # main
     with:
       push_enabled: true
       push_destinations: ghcr.io
@@ -175,7 +175,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@2c6ff7fabb49cc277aa6dbe4cca0fe3be63a21b0 # main
+    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@4716b5d7beecb7ecbef17f2c238dae9b51ca32ac # main
     with:
       push_enabled: true
       push_destinations: ghcr.io
